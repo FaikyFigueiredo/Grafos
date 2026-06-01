@@ -71,7 +71,27 @@ class MeuGrafo(GrafoListaAdjacenciaDirecionado):
                     firstGroup.append(v1)
                     secondGroup.append(v2)
         return True
-    def reachbilityMatrix(self):
-        return 0
     def lessPath(self, startVertice, finalVertice):
-        return 0
+        if(startVertice != finalVertice):
+            nextVertice = []
+            weights = []
+            for a in self.arestas:
+                actualArest = self.arestas[a]
+                if(actualArest.v1.rotulo == startVertice):
+                    nextVertice.append(actualArest.v2.rotulo)
+                    weights.append(actualArest.peso)
+            if (nextVertice == []):
+                return -1
+            i = 0
+            while(i < len(nextVertice)):
+                newWeight = self.lessPath(nextVertice[i],finalVertice)
+                if(newWeight == -1):
+                    weights.pop(i)
+                    nextVertice.pop(i)
+                    continue
+                else:
+                    weights[i] = newWeight + weights[i]
+                i+=1
+            return min(weights)
+        else:
+            return 0
